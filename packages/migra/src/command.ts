@@ -118,7 +118,7 @@ export const MigraOptions = z.object({
     .describe('Also output privilege differences (ie. grant/revoke statements)'),
   forceUtf8: z.boolean().default(false).describe('Force UTF-8 encoding for output'),
 })
-export type MigraOptions = z.infer<typeof MigraOptions>
+export type MigraOptions = z.input<typeof MigraOptions>
 
 // export type Flags = MigraOptions
 

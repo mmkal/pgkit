@@ -451,11 +451,11 @@ importers:
         specifier: ^11.0.1
         version: 11.0.1(typescript@5.8.2)
       trpc-cli:
-        specifier: ^0.10.2
-        version: 0.10.2(@inquirer/prompts@5.0.4)(typescript@5.8.2)
+        specifier: ^0.11.0
+        version: 0.11.0(@trpc/server@11.0.1(typescript@5.8.2))(valibot@1.1.0(typescript@5.8.2))(zod@4.6.7)
       zod:
-        specifier: ^3.25.20
-        version: 3.25.20
+        specifier: ^4.0.0
+        version: 4.6.7
     devDependencies:
       '@types/lodash':
         specifier: ^4.14.202
@@ -8033,6 +8033,31 @@ packages:
       omelette:
         optional: true
 
+  trpc-cli@0.11.0:
+    resolution: {integrity: sha512-cFt5LVl1EzwmhZtWa6xPBWr6rgLXGgEOqmcTMIYcI6fLQE1REgu6tS55LmqUJs5kVSXrOd1z5/aufJS71xUUyA==}
+    engines: {node: '>=18'}
+    hasBin: true
+    peerDependencies:
+      '@orpc/server': ^1.0.0
+      '@trpc/server': ^10.45.2 || ^11.0.1
+      '@valibot/to-json-schema': ^1.1.0
+      effect: ^3.14.2 || ^4.0.0
+      valibot: ^1.1.0
+      zod: ^3.24.0 || ^4.0.0
+    peerDependenciesMeta:
+      '@orpc/server':
+        optional: true
+      '@trpc/server':
+        optional: true
+      '@valibot/to-json-schema':
+        optional: true
+      effect:
+        optional: true
+      valibot:
+        optional: true
+      zod:
+        optional: true
+
   trpc-cli@0.6.0:
     resolution: {integrity: sha512-g6ZTxmHZOPJEVBLVcwKx1All4HY96i00etIuaZT/C7/dwH/JgHCSMMDTcrr9P2o3rnnjzBGhW0n8wWXqlpq/rA==}
     engines: {node: '>=18'}
@@ -8707,6 +8732,9 @@ packages:
 
   zod@3.25.20:
     resolution: {integrity: sha512-z03fqpTMDF1G02VLKUMt6vyACE7rNWkh3gpXVHgPTw28NPtDFRGvcpTtPwn2kMKtQ0idtYJUTxchytmnqYswcw==}
+
+  zod@4.6.7:
+    resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
 
   zwitch@2.0.4:
     resolution: {integrity: sha512-bXE4cR/kVZhKZX/RjPEflHaKVhUVl85noU3v6b8apfQEc1x4A+zBxjZ4lN8LqGd6WZ3dl98pY4o717VFmoPp+A==}
@@ -17786,6 +17814,14 @@ snapshots:
     transitivePeerDependencies:
       - typescript
 
+  trpc-cli@0.11.0(@trpc/server@11.0.1(typescript@5.8.2))(valibot@1.1.0(typescript@5.8.2))(zod@4.6.7):
+    dependencies:
+      commander: 14.0.0
+    optionalDependencies:
+      '@trpc/server': 11.0.1(typescript@5.8.2)
+      valibot: 1.1.0(typescript@5.8.2)
+      zod: 4.6.7
+
   trpc-cli@0.6.0(@inquirer/prompts@5.0.4)(typescript@5.8.2):
     dependencies:
       '@trpc/server': 11.1.2(typescript@5.8.2)
@@ -18818,5 +18854,7 @@ snapshots:
       zod: 3.25.20
 
   zod@3.25.20: {}
+
+  zod@4.6.7: {}
 
   zwitch@2.0.4: {}
