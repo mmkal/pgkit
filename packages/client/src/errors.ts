@@ -3,8 +3,14 @@ import {prettifyStandardSchemaError, StandardSchemaV1Error} from './standard-sch
 import {looksLikeStandardSchemaFailure} from './standard-schema/utils'
 import type {SQLQuery} from './types'
 
-// only used by eslint to generate error codes, but I guess you could use it too
-export const fetchErrorCodes: import('eslint-plugin-codegen').Preset<{}> = ({meta, dependencies: {child_process}}) => {
+// Used by eslint to generate error codes.
+export const fetchErrorCodes = ({
+  meta,
+  dependencies: {child_process},
+}: {
+  meta: {existingContent: string}
+  dependencies: {child_process: Pick<typeof import('node:child_process'), 'execSync'>}
+}) => {
   const lastFetched = meta?.existingContent.split(/\r?\n/).find(line => /^\/\/ last fetched: (.*)$/.exec(line))
   const MILLIS_PER_YEAR = 1000 * 60 * 60 * 24 * 365
   const isStale = !lastFetched || Date.now() - new Date(lastFetched).getTime() > MILLIS_PER_YEAR
@@ -33,7 +39,7 @@ export const fetchErrorCodes: import('eslint-plugin-codegen').Preset<{}> = ({met
       '} as const satisfies Record<string, string>',
       '',
       'export const pgErrorCodesBySymbol = {',
-      ...symbolIndexes.entries().map(([symbol, index]) => `  ${symbol}: '${trs[index].number}',`),
+      ...Array.from(symbolIndexes, ([symbol, index]) => `  ${symbol}: '${trs[index].number}',`),
       '} as const satisfies Record<string, string>',
     ].join('\n')
   }
