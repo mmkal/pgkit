@@ -47,7 +47,8 @@ jobs:
           pip install migra==3.0.1663481299
           pip install psycopg2-binary==2.9.10
           migra --help | grep 'Generate a database migration'
-          migra EMPTY postgresql://postgres:postgres@localhost:5432/postgres --unsafe || echo 'migra exited with an error code - check output'
+          migra_db_url=postgresql+psycopg2://postgres:postgres@localhost:5432/postgres
+          migra "$migra_db_url" "$migra_db_url" --unsafe
       - uses: actions/setup-node@v2
         with:
           node-version: ${{ matrix.node-version }}

@@ -57,11 +57,17 @@ test.each(originalFixtures)(
 
     const {execa} = await import('execa')
 
-    const expected = await execa('migra', [a, b, ...fixture.cliArgs()], {
+    // Select the installed driver explicitly because SQLAlchemy 2.1 defaults to psycopg 3.
+    const pythonUrls = [a, b].map(url => url.replace(/^postgresql:/, 'postgresql+psycopg2:'))
+    const python = await execa('migra', [...pythonUrls, ...fixture.cliArgs()], {
       cwd: process.cwd(),
       env: process.env,
-      reject: false, // migra exits with a non-zero code when there are changes
-    }).then(p => format(p.stderr).trim() || format(p.stdout))
+      reject: false, // migra exits with code 2 when there are changes
+    })
+    if (python.exitCode !== 0 && python.exitCode !== 2) {
+      throw new Error(`Python migra exited with code ${python.exitCode}:\n${python.stderr}`, {cause: python})
+    }
+    const expected = format(python.stderr).trim() || format(python.stdout)
     const migra = await runMigra(a, b, args())
     const actual = format(migra.sql)
 
